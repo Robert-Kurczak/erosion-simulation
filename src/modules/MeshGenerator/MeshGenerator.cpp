@@ -120,7 +120,7 @@ inline Color MeshGenerator::calculateLightIntensity(
     const float dotProduct =
         Clamp(Vector3DotProduct(lightVector, pointNormal), 0.0f, 1.0f);
 
-    const uint8_t intensity = dotProduct * 255;
+    const uint8_t intensity = (0.80F + 0.20F * dotProduct) * 255;
 
     return Color {intensity, intensity, intensity, 255};
 }
@@ -358,18 +358,18 @@ std::thread MeshGenerator::createGeneratorThread(
     uint32_t startQuad,
     uint32_t endQuad
 ) {
-    return std::thread {
-        ([this, &mesh, &terrainData, &lightPosition, startQuad, endQuad](
-         ) mutable {
-            addTriangles(mesh, terrainData, startQuad, endQuad);
+    return std::thread {([this,
+                          &mesh,
+                          &terrainData,
+                          &lightPosition,
+                          startQuad,
+                          endQuad]() mutable {
+        addTriangles(mesh, terrainData, startQuad, endQuad);
 
-            addTextureCoords(mesh, terrainData, startQuad, endQuad);
+        addTextureCoords(mesh, terrainData, startQuad, endQuad);
 
-            addLighting(
-                mesh, terrainData, lightPosition, startQuad, endQuad
-            );
-        })
-    };
+        addLighting(mesh, terrainData, lightPosition, startQuad, endQuad);
+    })};
 }
 
 std::thread MeshGenerator::createUpdaterThread(
@@ -379,16 +379,16 @@ std::thread MeshGenerator::createUpdaterThread(
     uint32_t startQuad,
     uint32_t endQuad
 ) {
-    return std::thread {
-        ([this, &mesh, &terrainData, &lightPosition, startQuad, endQuad](
-         ) mutable {
-            updateTrianglesHeight(mesh, terrainData, startQuad, endQuad);
+    return std::thread {([this,
+                          &mesh,
+                          &terrainData,
+                          &lightPosition,
+                          startQuad,
+                          endQuad]() mutable {
+        updateTrianglesHeight(mesh, terrainData, startQuad, endQuad);
 
-            addLighting(
-                mesh, terrainData, lightPosition, startQuad, endQuad
-            );
-        })
-    };
+        addLighting(mesh, terrainData, lightPosition, startQuad, endQuad);
+    })};
 }
 
 MeshGenerator::MeshGenerator() :
