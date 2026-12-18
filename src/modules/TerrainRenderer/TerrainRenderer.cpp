@@ -47,6 +47,10 @@ Image TerrainRenderer::convertToTextureImage(
 
 void TerrainRenderer::cleanup() {
     UnloadModel(terrainModel_);
+
+    if (terrainTexture_.id != 0) {
+        UnloadTexture(terrainTexture_);
+    }
 }
 
 TerrainRenderer::TerrainRenderer(IMeshGenerator& meshGenerator) :
@@ -91,7 +95,7 @@ void TerrainRenderer::renderModel(
 
     UpdateMeshBuffer(
         terrainMesh_,
-        2,
+        3,
         terrainMesh_.colors,
         terrainMesh_.vertexCount * 4 * sizeof(uint8_t),
         0

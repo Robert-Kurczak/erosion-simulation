@@ -96,7 +96,7 @@ void TerrainScene::renderUi() {
     );
 
     DrawText(
-        TextFormat("Vertices: %d", terrainData_.getHeightMap().size()),
+        TextFormat("Vertices: %zu", terrainData_.getHeightMap().size()),
         leftMargin,
         fontSize + topMargin,
         fontSize,
@@ -104,7 +104,7 @@ void TerrainScene::renderUi() {
     );
 
     DrawText(
-        TextFormat("Rain drops: %d", terrainData_.getRainMap().size()),
+        TextFormat("Rain drops: %zu", terrainData_.getRainMap().size()),
         leftMargin,
         2 * fontSize + topMargin,
         fontSize,

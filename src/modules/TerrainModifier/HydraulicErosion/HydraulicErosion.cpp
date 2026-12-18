@@ -29,9 +29,9 @@ Vector2 HydraulicErosion::calculateGradient(
     }
 
     const float cellSizeX =
-        terrainData.getWorldSize().x / terrainData.getResolutionX();
+        terrainData.getWorldSize().x / (terrainData.getResolutionX() - 1);
     const float cellSizeZ =
-        terrainData.getWorldSize().z / terrainData.getResolutionZ();
+        terrainData.getWorldSize().z / (terrainData.getResolutionZ() - 1);
 
     const double pointAHeight =
         terrainData.heightAt(x, z) * terrainData.getWorldSize().y;
@@ -150,8 +150,8 @@ void HydraulicErosion::transformWithBrush(
 
     const int8_t brushRadius = BRUSH_WEIGHTS_.size() / 2;
 
-    for (int8_t brushZ = -brushRadius; brushZ < brushRadius; brushZ++) {
-        for (int8_t brushX = -brushRadius; brushX < brushRadius;
+    for (int8_t brushZ = -brushRadius; brushZ <= brushRadius; brushZ++) {
+        for (int8_t brushX = -brushRadius; brushX <= brushRadius;
              brushX++) {
             const uint32_t neighborX = x + brushX;
             const uint32_t neighborZ = z + brushZ;

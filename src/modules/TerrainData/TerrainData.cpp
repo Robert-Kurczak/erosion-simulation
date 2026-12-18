@@ -154,7 +154,7 @@ Color TerrainData::colorAt(uint32_t x, uint32_t z) const {
 
 Color& TerrainData::mutableColorAtWorld(const Vector2& worldPosition) {
     const Vector2 indices = worldPositionToIndices(worldPosition);
-    assert(isInsideHeightMap(indices.x, indices.x));
+    assert(isInsideHeightMap(indices.x, indices.y));
 
     return colorMap_[indices.y * resolutionX_ + indices.x];
 }
