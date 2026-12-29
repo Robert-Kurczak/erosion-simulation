@@ -1,7 +1,6 @@
 #include "TerrainRenderer.hpp"
 
 #include <cassert>
-#include <limits>
 #include <raylib.h>
 #include <raymath.h>
 

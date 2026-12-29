@@ -55,12 +55,12 @@ def build_application(clean):
     try:
         subprocess.run(
             [
-                "docker", "run", "--rm", "-it",
+                "docker", "run", "--rm",
                 "-u", f"{os.getuid()}:{os.getgid()}",
                 "--volume", f"{paths.REPOSITORY_ROOT_PATH}:{paths.REPOSITORY_ROOT_MOUNT_PATH}:z",
                 paths.BUILDER_IMAGE_NAME,
                 "sh", "-c",
-                f"{clean_command} && {cmake_command} && {build_command}"
+                full_command
             ],
             check=True
         )

@@ -1,7 +1,5 @@
 #include "HydraulicErosion.hpp"
 
-#include <functional>
-#include <iostream>
 #include <raymath.h>
 #include <stdint.h>
 
