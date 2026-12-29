@@ -1,6 +1,5 @@
 #include "TerrainScene.hpp"
 
-#include <cstring>
 #include <raymath.h>
 
 void TerrainScene::setupTerrain() {

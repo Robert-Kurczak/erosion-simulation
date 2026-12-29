@@ -120,7 +120,7 @@ inline Color MeshGenerator::calculateLightIntensity(
     const float dotProduct =
         Clamp(Vector3DotProduct(lightVector, pointNormal), 0.0f, 1.0f);
 
-    const uint8_t intensity = (0.80F + 0.20F * dotProduct) * 255;
+    const uint8_t intensity = (0.40F + 0.40F * dotProduct) * 255;
 
     return Color {intensity, intensity, intensity, 255};
 }

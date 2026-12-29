@@ -20,7 +20,7 @@ private:
 
     Camera3D mainCamera_ {};
     const float zoomSpeed_ = 10.0f;
-    Vector3 lightSourcePosition_ {0.0f, 200.0f, 0.0f};
+    Vector3 lightSourcePosition_ {100.0f, 200.0f, 100.0f};
 
     const uint32_t resolutionX_ = 1024;
     const uint32_t resolutionZ_ = 1024;
