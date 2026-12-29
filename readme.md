@@ -153,9 +153,9 @@ where $h$ is the integration time step.
 
 ## Examples
 ![](./examples/1-before.png) 
+![](./examples/1-after.png)
 ![](./examples/1-rain-1.png) 
 ![](./examples/1-rain-2.png) 
-![](./examples/1-after.png)
 
 ## Sources
 1. https://www.firespark.de/resources/downloads/implementation%20of%20a%20methode%20for%20hydraulic%20erosion.pdf
